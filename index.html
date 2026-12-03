@@ -70,61 +70,138 @@
     .bg-beranda-kayu {
       background: linear-gradient(180deg, #DCFCE7 0%, #FEF3C7 55%, #D97706 55%, #92400E 100%);
     }
+    .bg-mainbg-photo {
+      background-color: #7DD3FC;
+      background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.12) 0%, rgba(15, 23, 42, 0.26) 100%),
+                        url('https://raw.githubusercontent.com/syfqhnasir/JawiPro/279e47601cc8a282659db8d8bc2000b6881d0af5/assets/mainbg.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+    }
 
-    /* Gaya Butang 3D Roblox Rounded */
+    @media (max-width: 640px) {
+      .bg-mainbg-photo {
+        background-position: center 40%;
+      }
+    }
+
+    .bg-livingroom-photo {
+      background-color: #E0F2FE;
+      background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.10) 0%, rgba(15, 23, 42, 0.24) 100%),
+                        url('https://raw.githubusercontent.com/syfqhnasir/JawiPro/ac992a3fe90b819ea3e09606fc3b9903437bb539/assets/livingroom.png');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    @keyframes logoFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      50% {
+        transform: translateY(-12px) rotate(1deg) scale(1.02);
+      }
+    }
+    .animate-logo-float {
+      animation: logoFloat 3.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Gaya Butang & Kotak Kasual Permainan (All Round Corners + Kontras Cerah) */
     .btn-roblox {
       position: relative;
       top: 0;
-      border-radius: 1.35rem;
+      border-radius: 9999px;
       font-weight: 800;
-      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.1s ease, box-shadow 0.1s ease;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.1s ease, box-shadow 0.12s ease, filter 0.12s ease;
       user-select: none;
+      overflow: hidden;
+    }
+    .btn-roblox::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 10%;
+      right: 10%;
+      height: 36%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.08) 100%);
+      pointer-events: none;
+    }
+    .btn-roblox:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
     }
     .btn-roblox:active:not(:disabled) {
       top: 5px;
+      transform: scale(0.98);
     }
 
-    .btn-leaf-green {
-      background: linear-gradient(180deg, #4ADE80 0%, #16A34A 100%);
-      border: 3px solid #14532D;
-      box-shadow: 0 6px 0 #14532D, 0 10px 18px rgba(20, 83, 45, 0.25);
-      border-radius: 2rem 0.6rem 2rem 0.6rem;
+    /* Butang Mula Khas: Ungu/Magenta Kontras Tinggi Berbingkai Putih & Bayang Ungu Gelap */
+    .btn-start-pill {
+      background: linear-gradient(180deg, #F472B6 0%, #D946EF 52%, #A21CAF 100%);
+      border: 4px solid #FFFFFF;
+      box-shadow: 0 7px 0 #701A75, 0 14px 26px rgba(112, 26, 117, 0.45);
+      border-radius: 9999px;
       color: #FFFFFF;
+      text-shadow: 0 2px 4px rgba(88, 28, 135, 0.65);
     }
-    .btn-leaf-green:active:not(:disabled) {
-      box-shadow: 0 1px 0 #14532D;
+    .btn-start-pill:active:not(:disabled) {
+      top: 5px;
+      box-shadow: 0 2px 0 #701A75, 0 6px 12px rgba(112, 26, 117, 0.35);
     }
+
+    /* Variasi Warna Kontras Kasual (Tanpa Coklat Kayu / Hijau Gelap) */
+    .btn-leaf-green {
+      background: linear-gradient(180deg, #6EE7B7 0%, #10B981 55%, #059669 100%);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 0 #047857, 0 10px 18px rgba(4, 120, 87, 0.28);
+      border-radius: 9999px;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(6, 78, 59, 0.45);
+    }
+    .btn-leaf-green:active:not(:disabled) { box-shadow: 0 1px 0 #047857; }
 
     .btn-gold {
-      background: linear-gradient(180deg, #FDE047 0%, #EAB308 100%);
-      border: 3px solid #854D0E;
-      box-shadow: 0 6px 0 #854D0E;
+      background: linear-gradient(180deg, #FEF08A 0%, #FACC15 55%, #F59E0B 100%);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 0 #D97706, 0 10px 18px rgba(217, 119, 6, 0.28);
+      border-radius: 9999px;
       color: #1E293B;
     }
-    .btn-gold:active:not(:disabled) { box-shadow: 0 1px 0 #854D0E; }
+    .btn-gold:active:not(:disabled) { box-shadow: 0 1px 0 #D97706; }
 
     .btn-sky {
-      background: linear-gradient(180deg, #7DD3FC 0%, #0284C7 100%);
-      border: 3px solid #0C4A6E;
-      box-shadow: 0 6px 0 #0C4A6E;
-      color: #1E293B;
+      background: linear-gradient(180deg, #7DD3FC 0%, #38BDF8 55%, #0284C7 100%);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 0 #0369A1, 0 10px 18px rgba(3, 105, 161, 0.28);
+      border-radius: 9999px;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(12, 74, 110, 0.45);
     }
-    .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 #0C4A6E; }
+    .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 #0369A1; }
 
     .btn-cream {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFFBEB 100%);
-      border: 3px solid #B45309;
-      box-shadow: 0 5px 0 #92400E;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
+      border: 3px solid #C4B5FD;
+      box-shadow: 0 5px 0 #8B5CF6, 0 8px 16px rgba(109, 40, 217, 0.16);
+      border-radius: 9999px;
       color: #1E293B;
     }
-    .btn-cream:active:not(:disabled) { box-shadow: 0 1px 0 #92400E; }
+    .btn-cream:active:not(:disabled) { box-shadow: 0 1px 0 #8B5CF6; }
 
-    /* Kad Blok 3D */
+    /* Kad & Kotak Sudut Bulat Penuh (All Round Corners) Kontras Lavender/Putih */
     .card-block-3d {
-      background: #FFFBEB;
-      border: 4px solid #D97706;
-      box-shadow: 0 8px 0 #92400E, 0 14px 24px rgba(0, 0, 0, 0.15);
-      border-radius: 1.75rem;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
+      border: 3.5px solid #A78BFA;
+      box-shadow: 0 8px 0 #7C3AED, 0 14px 24px rgba(76, 29, 149, 0.2);
+      border-radius: 2rem;
     }
 
     /* Animasi Maskot Aiman, Pepatung & Burung */
@@ -152,12 +229,8 @@
       75% { transform: translateX(85vw) translateY(-10px); }
       100% { transform: translateX(110vw) translateY(0px); }
     }
-    .animate-dragonfly {
-      animation: flyAcross 14s linear infinite;
-    }
-    .animate-bird {
-      animation: flyAcross 19s linear infinite;
-    }
+    .animate-dragonfly { animation: flyAcross 14s linear infinite; }
+    .animate-bird { animation: flyAcross 19s linear infinite; }
 
     /* Animasi Bidai Tingkap Dashboard Murid */
     @keyframes blindPullDown {
@@ -180,14 +253,8 @@
 
     /* Magic Touch Sparkle Particles */
     @keyframes sparkleBurst {
-      0% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(180deg);
-      }
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.25) rotate(180deg); }
     }
     .magic-particle {
       position: fixed;
@@ -211,9 +278,7 @@
     }
 
     /* Kad Memori 3D Flip */
-    .mem-card {
-      perspective: 900px;
-    }
+    .mem-card { perspective: 900px; }
     .mem-inner {
       position: relative;
       width: 100%;
@@ -221,9 +286,7 @@
       transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
       transform-style: preserve-3d;
     }
-    .mem-card.flipped .mem-inner {
-      transform: rotateY(180deg);
-    }
+    .mem-card.flipped .mem-inner { transform: rotateY(180deg); }
     .mem-face {
       position: absolute;
       inset: 0;
@@ -234,18 +297,14 @@
       align-items: center;
       justify-content: center;
     }
-    .mem-front {
-      transform: rotateY(180deg);
-    }
+    .mem-front { transform: rotateY(180deg); }
 
     @keyframes wiggleCard {
       0%, 100% { transform: rotate(0deg); }
       25% { transform: rotate(-6deg) scale(1.06); }
       75% { transform: rotate(6deg) scale(1.06); }
     }
-    .animate-wiggle {
-      animation: wiggleCard 0.4s ease-in-out 3;
-    }
+    .animate-wiggle { animation: wiggleCard 0.4s ease-in-out 3; }
 
     /* Kanvas Menulis & Surih */
     canvas.jawi-pad {
@@ -265,7 +324,7 @@
   <!-- Notifikasi Toast Mesra Kanak-Kanak -->
   <div id="toastStack" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs sm:max-w-sm pointer-events-none"></div>
 
-  <!-- MODAL DASHBOARD MURID (Gaya Bidai Tingkap Rumah Kampung Ditarik Turun) -->
+  <!-- MODAL DASHBOARD MURID -->
   <div id="studentBlindModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto">
     <div id="studentBlindContent" class="w-full max-w-4xl mt-2 sm:mt-4 animate-blind-down"></div>
   </div>
@@ -387,7 +446,6 @@
       { char: 'ڽ', name: 'Nya', phonetic: 'Nya', sound: 'ny', exJawi: 'ڽاموق', exRumi: 'Nyamuk', icon: '🦟', init: 'ڽـ', mid: 'ـڽـ', fin: 'ـڽ', conn: true, note: 'Huruf tambahan Jawi! Mempunyai tiga titik.' }
     ];
 
-    // 50 Perkataan Unik DBP (Digunakan untuk Game 2, 3, 4, 5, 7, 9 & Kuiz)
     const JAWI_50_WORDS = [
       { id: 'w1', cat: 'Haiwan', rumi: 'Ayam', jawi: 'ايم', letters: ['ا', 'ي', 'م'], icon: '🐔', distractors: ['اايم', 'ايما', 'عيم'], syll: ['ا', 'يم'] },
       { id: 'w2', cat: 'Haiwan', rumi: 'Itik', jawi: 'ايتيق', letters: ['ا', 'ي', 'ت', 'ي', 'ق'], icon: '🦆', distractors: ['اتيک', 'ايتيک', 'اتيق'], syll: ['اي', 'تيق'] },
@@ -441,7 +499,6 @@
       { id: 'w50', cat: 'Rumah & Sekolah', rumi: 'Bulan', jawi: 'بولن', letters: ['ب', 'و', 'ل', 'ن'], icon: '🌙', distractors: ['بلن', 'بولان', 'بوان'], syll: ['بو', 'لن'] }
     ];
 
-    // 50 Pasangan Unik Padanan Jawi (25 Bentuk Huruf + 25 Perkataan)
     const GAME2_50_PAIRS = [
       ...JAWI_37_LETTERS.filter(l => l.conn).slice(0, 25).map((l, i) => ({
         id: `p_huruf_${i}`,
@@ -517,27 +574,15 @@
     ];
 
     const PRAISE_CORRECT = [
-      'Mumtaz!',
-      'SubhanAllah, pandainya!',
-      'Tepat sekali!',
-      'Alhamdulillah!',
-      'Pandainya!',
-      'Hebat! Jawapan betul!',
-      'Syabas! Teruskan!',
-      'Wah, bijaknya!',
-      'Tahniah! Adik berjaya!',
-      'MasyaAllah, hebatnya!',
-      'Betul! Adik memang pandai!'
+      'Mumtaz!', 'SubhanAllah, pandainya!', 'Tepat sekali!', 'Alhamdulillah!',
+      'Pandainya!', 'Hebat! Jawapan betul!', 'Syabas! Teruskan!',
+      'Wah, bijaknya!', 'Tahniah! Adik berjaya!', 'MasyaAllah, hebatnya!', 'Betul! Adik memang pandai!'
     ];
 
     const PRAISE_WRONG = [
-      'Tak mengapa, cuba lagi!',
-      'Hampir betul! Jangan putus asa!',
-      'Jom cuba lagi!',
-      'Tak apa, kita belajar sama-sama.',
-      'Belum tepat. Cuba lagi ya!',
-      'Jangan risau, cuba sekali lagi.',
-      'Tak apa, cuba lagi ya!'
+      'Tak mengapa, cuba lagi!', 'Hampir betul! Jangan putus asa!', 'Jom cuba lagi!',
+      'Tak apa, kita belajar sama-sama.', 'Belum tepat. Cuba lagi ya!',
+      'Jangan risau, cuba sekali lagi.', 'Tak apa, cuba lagi ya!'
     ];
 
     /*************************************************************************
@@ -564,7 +609,7 @@
         {
           id: 's1',
           name: 'Adib',
-          avatar: '👦',
+          avatar: '🧑🏻',
           age: 8,
           stage: 'Tahap 2: Umur 8–9 tahun',
           stageNum: 2,
@@ -596,6 +641,17 @@
       wordsBank: [...JAWI_50_WORDS],
       usedQuestionPools: {},
       customTeacherQuizzes: []
+    };
+
+    // State antara-muka disatukan agar kemas dan tidak bertaburan
+    const uiState = {
+      selectedLetterIndex: 0,
+      t1PadanMode: 'gambar',
+      t1PadanRound: 0,
+      writeStage2Idx: 0,
+      activePassageIdx: 0,
+      ptTab: 'parent',
+      pinActionTarget: null
     };
 
     let state = loadState();
@@ -636,7 +692,15 @@
       return state.students.find(s => s.id === state.activeStudentId) || state.students[0];
     }
 
-    // Fisher-Yates Shuffle & Pengurusan Soalan Tanpa Ulangan
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
     function getUniqueSessionBatch(poolKey, itemsArray, count) {
       let usedIds = state.usedQuestionPools[poolKey] || [];
       let available = itemsArray.filter(item => !usedIds.includes(item.id));
@@ -644,11 +708,7 @@
         usedIds = [];
         available = [...itemsArray];
       }
-      for (let i = available.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [available[i], available[j]] = [available[j], available[i]];
-      }
-      const picked = available.slice(0, Math.min(count, available.length));
+      const picked = shuffleArray(available).slice(0, Math.min(count, available.length));
       state.usedQuestionPools[poolKey] = [...usedIds, ...picked.map(x => x.id)];
       saveState();
       return picked;
@@ -674,7 +734,26 @@
         }
       },
 
-      // Muzik Latar Dinamik (Menu 95 BPM, Games/Kuiz 125 BPM, Menulis 75 BPM)
+      playTone(freqStart, freqEnd, type, duration, volMult = 1, delay = 0) {
+        if (!state.sfxEnabled) return;
+        this.ensureCtx();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freqStart, t);
+        if (freqEnd !== freqStart) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(1, freqEnd), t + duration * 0.9);
+        }
+        gain.gain.setValueAtTime(state.sfxVolume * volMult, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + duration + 0.01);
+      },
+
       setBgmMode(mode) {
         this.currentMode = mode;
         this.startBgmLoop();
@@ -720,81 +799,26 @@
       },
 
       playClick(pitchStart = 650, pitchEnd = 1050) {
-        if (!state.sfxEnabled) return;
-        this.ensureCtx();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(pitchStart, now);
-        osc.frequency.exponentialRampToValueAtTime(pitchEnd, now + 0.09);
-        gain.gain.setValueAtTime(state.sfxVolume, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.1);
+        this.playTone(pitchStart, pitchEnd, 'sine', 0.1, 1, 0);
       },
 
       playCorrect() {
-        if (!state.sfxEnabled) return;
-        this.ensureCtx();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
         [523.25, 659.25, 783.99].forEach((f, idx) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(f, now + idx * 0.08);
-          gain.gain.setValueAtTime(state.sfxVolume * 1.15, now + idx * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now + idx * 0.08);
-          osc.stop(now + idx * 0.08 + 0.26);
+          this.playTone(f, f, 'triangle', 0.25, 1.15, idx * 0.08);
         });
       },
 
       playWrong() {
-        if (!state.sfxEnabled) return;
-        this.ensureCtx();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(329.63, now); // E4
-        osc.frequency.linearRampToValueAtTime(261.63, now + 0.22); // C4
-        gain.gain.setValueAtTime(state.sfxVolume, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.25);
+        this.playTone(329.63, 261.63, 'triangle', 0.24, 1, 0);
       },
 
       playVictory() {
-        if (!state.sfxEnabled) return;
-        this.ensureCtx();
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
         [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(f, now + idx * 0.11);
-          gain.gain.setValueAtTime(state.sfxVolume * 1.25, now + idx * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.36);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(now + idx * 0.11);
-          osc.stop(now + idx * 0.11 + 0.38);
+          this.playTone(f, f, 'triangle', 0.36, 1.25, idx * 0.11);
         });
       }
     };
 
-    // Enjin Suara Kanak-Kanak Lelaki Bahasa Melayu Malaysia + Kamus Fonetik
     const MalayKidVoiceEngine = {
       phoneticMap: {
         'ث': 'Tsa', 'ذ': 'Dzal', 'ص': 'Sod', 'ض': 'Dhod', 'ط': 'To',
@@ -825,8 +849,8 @@
             voices.find(v => v.lang.toLowerCase().includes('id'));
           if (malayVoice) utter.voice = malayVoice;
           utter.lang = 'ms-MY';
-          utter.pitch = 1.35; // Nada kanak-kanak lelaki ceria
-          utter.rate = 0.90;  // Kelajuan jelas untuk kanak-kanak
+          utter.pitch = 1.35;
+          utter.rate = 0.90;
           utter.onend = () => { SoundManager.isDucking = false; };
           utter.onerror = () => { SoundManager.isDucking = false; };
           window.speechSynthesis.speak(utter);
@@ -853,8 +877,6 @@
       if (!SoundManager.bgmTimer && state.bgmEnabled) {
         SoundManager.startBgmLoop();
       }
-
-      // Jangan ganggu kanvas menulis
       if (e.target && e.target.tagName === 'CANVAS') return;
 
       SoundManager.playClick(640 + Math.random() * 140, 1020 + Math.random() * 120);
@@ -901,62 +923,40 @@
     });
 
     /*************************************************************************
-     * 6. ILUSTRASI SVG MASKOT "AIMAN" (BAJU MELAYU, SAMPING, SONGKOK, CERMIN MATA)
+     * 6. ILUSTRASI SVG MASKOT "AIMAN" & LATAR KAMPUNG
      *************************************************************************/
     function getAimanSVG(sizeClass = 'w-32 h-32', waving = true) {
       return `
         <svg viewBox="0 0 220 240" class="${sizeClass} animate-aiman select-none drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
-          <!-- Bayang Tapak -->
           <ellipse cx="110" cy="226" rx="48" ry="10" fill="rgba(20,83,45,0.25)"/>
-          <!-- Kaki & Kasut -->
           <rect x="82" y="185" width="22" height="32" rx="8" fill="#1D4ED8"/>
           <rect x="116" y="185" width="22" height="32" rx="8" fill="#1D4ED8"/>
           <rect x="76" y="210" width="30" height="14" rx="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
           <rect x="114" y="210" width="30" height="14" rx="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
-
-          <!-- Badan Baju Melayu Biru Diraja -->
           <rect x="72" y="116" width="76" height="72" rx="18" fill="#2563EB" stroke="#1E3A8A" stroke-width="3"/>
-          <!-- Butang Baju Melayu -->
           <circle cx="110" cy="128" r="2.8" fill="#FACC15"/>
           <circle cx="110" cy="138" r="2.8" fill="#FACC15"/>
           <circle cx="110" cy="148" r="2.8" fill="#FACC15"/>
-
-          <!-- Samping Songket Kuning Emas -->
           <rect x="72" y="154" width="76" height="32" rx="6" fill="#EAB308" stroke="#854D0E" stroke-width="2.5"/>
           <path d="M76 164 L88 158 L100 164 L112 158 L124 164 L136 158 L144 164" stroke="#1E3A8A" stroke-width="2.5" fill="none"/>
           <path d="M76 176 L88 170 L100 176 L112 170 L124 176 L136 170 L144 176" stroke="#1E3A8A" stroke-width="2.5" fill="none"/>
-
-          <!-- Tangan Kiri -->
           <rect x="52" y="120" width="20" height="44" rx="10" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.5"/>
           <circle cx="62" cy="166" r="8" fill="#FDBA74" stroke="#9A3412" stroke-width="2"/>
-
-          <!-- Tangan Kanan Melambai -->
           <g class="${waving ? 'animate-arm' : ''}">
             <rect x="148" y="96" width="20" height="44" rx="10" transform="rotate(22 148 120)" fill="#2563EB" stroke="#1E3A8A" stroke-width="2.5"/>
             <circle cx="169" cy="94" r="9" fill="#FDBA74" stroke="#9A3412" stroke-width="2"/>
           </g>
-
-          <!-- Kepala Gaya Blok 3D Bulat Comel -->
           <rect x="64" y="42" width="92" height="76" rx="26" fill="#FED7AA" stroke="#9A3412" stroke-width="3"/>
-          <!-- Rambut Depan -->
           <path d="M68 62 Q90 48 110 58 Q130 48 152 62 L152 48 L68 48 Z" fill="#451A03"/>
-
-          <!-- Songkok Hitam Baldu -->
           <rect x="64" y="20" width="92" height="32" rx="10" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
           <line x1="68" y1="45" x2="152" y2="45" stroke="#FACC15" stroke-width="2.5"/>
-
-          <!-- Mata & Cermin Mata Comel -->
           <circle cx="91" cy="78" r="7" fill="#1E293B"/>
           <circle cx="93" cy="76" r="2.5" fill="#FFFFFF"/>
           <circle cx="129" cy="78" r="7" fill="#1E293B"/>
           <circle cx="131" cy="76" r="2.5" fill="#FFFFFF"/>
-
-          <!-- Bingkai Cermin Mata -->
           <rect x="75" y="66" width="31" height="24" rx="8" fill="none" stroke="#1E293B" stroke-width="3.2"/>
           <rect x="114" y="66" width="31" height="24" rx="8" fill="none" stroke="#1E293B" stroke-width="3.2"/>
           <line x1="106" y1="77" x2="114" y2="77" stroke="#1E293B" stroke-width="3.2"/>
-
-          <!-- Pipi Merah & Senyuman Ceria -->
           <ellipse cx="78" cy="94" rx="6" ry="3.5" fill="#FB7185" opacity="0.75"/>
           <ellipse cx="142" cy="94" rx="6" ry="3.5" fill="#FB7185" opacity="0.75"/>
           <path d="M97 96 Q110 110 123 96 Z" fill="#EF4444" stroke="#7F1D1D" stroke-width="2"/>
@@ -967,24 +967,19 @@
     function getVillageSceneryHeaderSVG() {
       return `
         <svg viewBox="0 0 800 180" class="w-full h-32 sm:h-40 object-cover pointer-events-none select-none" preserveAspectRatio="xMidYMax slice">
-          <!-- Bukit & Masjid Kampung di Kejauhan -->
           <ellipse cx="180" cy="165" rx="220" ry="65" fill="#4ADE80"/>
           <ellipse cx="620" cy="165" rx="240" ry="70" fill="#22C55E"/>
-          <!-- Masjid Kubah Emas -->
           <rect x="580" y="96" width="56" height="42" rx="4" fill="#FFFBEB" stroke="#92400E" stroke-width="2"/>
           <path d="M585 96 Q608 66 631 96 Z" fill="#FACC15" stroke="#854D0E" stroke-width="2"/>
           <rect x="640" y="74" width="12" height="64" fill="#FFFBEB" stroke="#92400E" stroke-width="2"/>
           <path d="M638 74 L646 60 L654 74 Z" fill="#FACC15"/>
-          <!-- Rumah Kampung Kayu Berwarna-warni -->
           <rect x="120" y="102" width="110" height="58" rx="6" fill="#FDE68A" stroke="#78350F" stroke-width="3"/>
           <polygon points="108,104 175,64 242,104" fill="#DC2626" stroke="#7F1D1D" stroke-width="3"/>
           <rect x="162" y="122" width="24" height="38" rx="3" fill="#92400E"/>
           <rect x="132" y="118" width="18" height="18" rx="2" fill="#38BDF8" stroke="#78350F" stroke-width="2"/>
           <rect x="200" y="118" width="18" height="18" rx="2" fill="#38BDF8" stroke="#78350F" stroke-width="2"/>
-          <!-- Pokok Kelapa & Buah -->
           <path d="M72 162 Q82 110 68 72" stroke="#78350F" stroke-width="9" fill="none" stroke-linecap="round"/>
           <path d="M68 72 Q35 62 24 84 M68 72 Q42 46 20 55 M68 72 Q96 46 116 58 M68 72 Q102 66 112 88" stroke="#15803D" stroke-width="6" fill="none" stroke-linecap="round"/>
-          <!-- Kucing Oren Comel -->
           <g transform="translate(275, 134)">
             <ellipse cx="18" cy="18" rx="14" ry="11" fill="#FB923C" stroke="#9A3412" stroke-width="2"/>
             <circle cx="18" cy="7" r="9" fill="#FB923C" stroke="#9A3412" stroke-width="2"/>
@@ -1066,7 +1061,6 @@
         stu.dailyMissions[missionKey] = (stu.dailyMissions[missionKey] || 0) + 1;
       }
 
-      // Semak 6 Lencana XP Terkumpul (200, 500, 1000, 1800, 2800, 4000 XP)
       let newlyUnlockedBadge = null;
       XP_BADGES.forEach(b => {
         if (!stu.unlockedBadges.includes(b.id) && stu.xp >= b.minXP) {
@@ -1097,15 +1091,24 @@
     }
 
     /*************************************************************************
-     * 8. PENGURUSAN NAVIGASI, BIDAI DASHBOARD, PIN PENJAGA & HAD MASA
+     * 8. PENGURUSAN NAVIGASI, PEMBERSIHAN TIMER, BIDAI DASHBOARD & PIN PENJAGA
      *************************************************************************/
-    let pinActionTarget = null;
+    function clearTransientTimers() {
+      if (gEngine.g8Timer) {
+        clearInterval(gEngine.g8Timer);
+        gEngine.g8Timer = null;
+      }
+      if (quizCfg.timerRef) {
+        clearInterval(quizCfg.timerRef);
+        quizCfg.timerRef = null;
+      }
+    }
 
     function goPage(pageName, param = null) {
+      clearTransientTimers();
       state.page = pageName;
       state.subParam = param;
 
-      // Tukar muzik latar automatik mengikut suasana halaman
       if (pageName === 'games' || pageName === 'quiz') {
         SoundManager.setBgmMode('game');
       } else if (pageName === 'tahap1_huruf' || pageName === 'tahap2_menulis') {
@@ -1119,7 +1122,7 @@
     }
 
     function openPinGate(action) {
-      pinActionTarget = action;
+      uiState.pinActionTarget = action;
       document.getElementById('pinGateInput').value = '';
       document.getElementById('pinGateError').classList.add('hidden');
       document.getElementById('pinGateTitle').textContent =
@@ -1130,14 +1133,14 @@
 
     function closePinGate() {
       document.getElementById('pinGateModal').classList.add('hidden');
-      pinActionTarget = null;
+      uiState.pinActionTarget = null;
     }
 
     function submitPinGate() {
       const val = document.getElementById('pinGateInput').value.trim();
       if (val === state.parentPin) {
         SoundManager.playCorrect();
-        const act = pinActionTarget;
+        const act = uiState.pinActionTarget;
         closePinGate();
         if (act === 'parentTeacher') goPage('parentTeacherHub');
         else if (act === 'admin') goPage('adminPanel');
@@ -1153,7 +1156,6 @@
       }
     }
 
-    // Pemasa Had Masa Harian Kanak-Kanak (Semak setiap 10 saat)
     setInterval(() => {
       const activePlayPages = ['mainMenu', 'tahap1_menu', 'tahap1_huruf', 'tahap1_padan', 'tahap2_menu', 'tahap2_bentuk', 'tahap2_sukukata', 'tahap2_menulis', 'tahap3_menu', 'tahap3_ayat', 'games', 'quiz'];
       if (activePlayPages.includes(state.page) && state.dailyLimitMins > 0) {
@@ -1165,7 +1167,6 @@
       }
     }, 10000);
 
-    // Modal Dashboard Murid (Animasi Bidai Tingkap Rumah Kampung)
     function openStudentBlindDashboard() {
       const stu = activeStudent();
       const level = Math.floor(stu.xp / 200) + 1;
@@ -1190,7 +1191,6 @@
           <button onclick="closeStudentBlindDashboard()" class="btn-roblox btn-gold px-4 py-1.5 text-xs">▲ Tutup Bidai</button>
         </div>
         <div class="bg-[#FFFBEB] border-x-4 border-b-4 border-amber-800 rounded-b-3xl p-5 sm:p-6 shadow-2xl space-y-5">
-          <!-- Profil & Statistik -->
           <div class="bg-gradient-to-r from-green-400 via-emerald-400 to-sky-400 rounded-3xl p-4 sm:p-5 border-3 border-emerald-800 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="flex items-center gap-3.5 text-center sm:text-left flex-col sm:flex-row">
               <div class="w-16 h-16 rounded-full bg-yellow-300 border-4 border-amber-700 flex items-center justify-center text-4xl shadow">
@@ -1221,7 +1221,6 @@
             </div>
           </div>
 
-          <!-- Progress Lencana & Sambung Pembelajaran -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white rounded-2xl p-4 border-2 border-amber-300">
               <div class="flex justify-between items-center text-xs font-extrabold text-slate-700 mb-1.5">
@@ -1247,7 +1246,6 @@
             </div>
           </div>
 
-          <!-- Misi Harian -->
           <div class="bg-white rounded-2xl p-4 border-2 border-emerald-200">
             <h3 class="font-display text-lg font-bold text-slate-900 mb-2.5">📋 Misi Harian Aiman</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1302,28 +1300,23 @@
       else if (p === 'mainMenu') container.innerHTML = viewMainMenuKampung();
       else if (p === 'settings') container.innerHTML = viewSettingsBeranda();
       else if (p === 'rewards') container.innerHTML = viewRewardsCollection();
-      // Tahap 1
       else if (p === 'tahap1_menu') container.innerHTML = viewTahapMenu(1);
       else if (p === 'tahap1_huruf') {
         container.innerHTML = viewTahap1Huruf();
-        setupTraceCanvas('traceCanvas1', JAWI_37_LETTERS[selectedLetterIndex].char);
+        setupTraceCanvas('traceCanvas1', JAWI_37_LETTERS[uiState.selectedLetterIndex].char);
       }
       else if (p === 'tahap1_padan') container.innerHTML = viewTahap1Padan();
-      // Tahap 2
       else if (p === 'tahap2_menu') container.innerHTML = viewTahapMenu(2);
       else if (p === 'tahap2_bentuk') container.innerHTML = viewTahap2Bentuk();
       else if (p === 'tahap2_sukukata') container.innerHTML = viewTahap2SukuKata();
       else if (p === 'tahap2_menulis') {
         container.innerHTML = viewTahap2Menulis();
-        setupTraceCanvas('writeCanvas2', WRITING_STAGE2_ITEMS[writeStage2Idx % WRITING_STAGE2_ITEMS.length].jawi);
+        setupTraceCanvas('writeCanvas2', WRITING_STAGE2_ITEMS[uiState.writeStage2Idx % WRITING_STAGE2_ITEMS.length].jawi);
       }
-      // Tahap 3
       else if (p === 'tahap3_menu') container.innerHTML = viewTahapMenu(3);
       else if (p === 'tahap3_ayat') container.innerHTML = viewTahap3Ayat();
-      // Games & Kuiz
       else if (p === 'games') container.innerHTML = viewJawiGames(state.subParam);
       else if (p === 'quiz') container.innerHTML = viewKuizPintar();
-      // Ibu Bapa, Guru & Admin
       else if (p === 'parentTeacherHub') container.innerHTML = viewParentTeacherDashboard();
       else if (p === 'adminPanel') container.innerHTML = viewAdminPanel();
     }
@@ -1333,93 +1326,78 @@
      *************************************************************************/
     function viewSplashScreen() {
       return `
-        <div class="min-h-screen bg-kampung-yard flex flex-col justify-between relative overflow-hidden">
-          <!-- Awan & Burung -->
-          <div class="pt-6 px-6 flex justify-between items-center opacity-90">
-            <div class="w-24 h-10 bg-white rounded-full shadow-sm"></div>
-            <div class="w-32 h-12 bg-white rounded-full shadow-sm"></div>
-          </div>
-
-          <!-- Tengah: Logo JawiPro, Tagline & Maskot Aiman Melambai -->
-          <div class="max-w-xl mx-auto px-4 text-center z-10 my-auto animate-pop">
-            <div class="inline-block px-4 py-1.5 rounded-full bg-yellow-300 border-2 border-amber-700 text-slate-900 font-black text-xs sm:text-sm shadow">
-              🇲🇾 Dunia Pengembaraan Jawi 3D Kampung
+        <div class="min-h-[100dvh] bg-mainbg-photo flex flex-col items-center justify-center relative overflow-hidden px-4 py-6 sm:p-8">
+          <div class="w-full max-w-xl mx-auto text-center z-10 animate-pop flex flex-col items-center justify-center gap-6 sm:gap-8">
+            <div class="animate-logo-float flex items-center justify-center">
+              <img src="https://raw.githubusercontent.com/syfqhnasir/JawiPro/b68b0b4602654ab538058bcdd6a1b2814dddc7d6/assets/logo.png" alt="Logo JawiPro"
+                class="w-52 sm:w-64 md:w-72 max-w-[78vw] h-auto object-contain select-none drop-shadow-[0_12px_20px_rgba(0,0,0,0.28)]" />
             </div>
 
-            <h1 class="font-display text-5xl sm:text-7xl font-bold text-slate-900 mt-3 drop-shadow-[0_4px_0_#FFFFFF]">
-              Jawi<span class="text-amber-500">Pro</span>
-            </h1>
-
-            <p class="font-display text-xl sm:text-2xl font-bold text-slate-900 bg-white/85 px-5 py-2 rounded-2xl border-2 border-emerald-600 inline-block mt-2 shadow">
-              "Wah, saya dah jadi Pro Jawi!"
-            </p>
-
-            <div class="my-4 flex justify-center">
-              ${getAimanSVG('w-40 h-44 sm:w-48 sm:h-52', true)}
-            </div>
-
-            <button onclick="MalayKidVoiceEngine.speak('Assalamualaikum! Saya Aiman. Wah, saya dah jadi Pro Jawi! Jom kita mula belajar!'); goPage('roleSelect')"
-              class="btn-roblox btn-leaf-green px-12 py-4 font-display text-2xl sm:text-3xl tracking-wide">
-              🌿 Mula
+            <button onclick="MalayKidVoiceEngine.speak('Assalamualaikum! Jom kita mula belajar!'); goPage('roleSelect')"
+              class="btn-roblox btn-start-pill px-11 sm:px-14 py-3.5 sm:py-4 font-display text-2xl sm:text-3xl tracking-wide">
+              Mula
             </button>
           </div>
-
-          <!-- Latar Rumah Kampung Kayu & Kucing Oren -->
-          <div class="w-full mt-2">${getVillageSceneryHeaderSVG()}</div>
         </div>
       `;
     }
 
     function viewRoleSelectScreen() {
       return `
-        <div class="min-h-screen bg-kampung-yard flex flex-col justify-between relative overflow-hidden">
-          <div class="p-4 flex justify-between items-center">
+        <div class="min-h-[100dvh] bg-mainbg-photo flex flex-col justify-between relative overflow-hidden px-3 sm:px-6 py-3 sm:py-5">
+          <div class="w-full max-w-5xl mx-auto flex justify-between items-center gap-2 z-20">
             <button onclick="goPage('splash')" class="btn-roblox btn-cream px-4 py-2 text-xs sm:text-sm">← Kembali</button>
-            <button onclick="openPinGate('admin')" class="btn-roblox btn-gold px-4 py-2 text-xs">⚙️ Panel Admin</button>
+            <button onclick="openPinGate('admin')" class="btn-roblox btn-gold px-4 py-2 text-xs sm:text-sm">Panel Admin</button>
           </div>
 
-          <div class="max-w-3xl mx-auto px-4 text-center z-10 my-auto animate-pop">
-            ${getAimanSVG('w-32 h-36 mx-auto', true)}
-            <div class="card-block-3d p-6 sm:p-8 mt-2">
-              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Hai! Siapakah Anda?</h2>
-              <p class="text-xs sm:text-sm font-bold text-slate-700 mt-1 mb-6">Pilih peranan untuk masuk ke Dunia JawiPro</p>
+          <div class="w-full max-w-2xl mx-auto text-center z-10 my-auto animate-pop flex flex-col items-center">
+            <img src="https://raw.githubusercontent.com/syfqhnasir/JawiPro/b94f867255ffb7fdca3f3fb3ed016ca0d5018018/assets/wcgif.gif" alt="Animasi Aiman"
+              class="w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 object-contain select-none drop-shadow-[0_10px_18px_rgba(15,23,42,0.28)] -mb-5 sm:-mb-6 z-20" />
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <button onclick="goPage('profileSelect')" class="btn-roblox btn-leaf-green py-5 px-6 text-xl sm:text-2xl font-display flex items-center justify-center gap-3">
-                  <span>🎒</span> Saya Murid
+            <div class="card-block-3d w-full px-5 pt-8 pb-5 sm:px-8 sm:pt-9 sm:pb-6">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 mb-4 sm:mb-5">Hai! Siapakah Anda?</h2>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                <button onclick="goPage('profileSelect')" class="btn-roblox btn-leaf-green py-3.5 sm:py-4 px-5 text-lg sm:text-xl font-display flex items-center justify-center">
+                  Murid
                 </button>
-                <button onclick="openPinGate('parentTeacher')" class="btn-roblox btn-leaf-green py-5 px-6 text-xl sm:text-2xl font-display flex items-center justify-center gap-3">
-                  <span>👨‍👩‍👧‍🏫</span> Saya Ibu Bapa / Guru
+                <button onclick="openPinGate('parentTeacher')" class="btn-roblox btn-leaf-green py-3.5 sm:py-4 px-5 text-lg sm:text-xl font-display flex items-center justify-center">
+                  Ibu Bapa / Guru
                 </button>
               </div>
 
-              <div class="mt-5 p-3 rounded-2xl bg-emerald-100 border border-emerald-400 text-xs font-bold text-slate-800">
-                🛡️ <b>Zon Selamat Kanak-Kanak (PDPA):</b> Tiada iklan, tiada ruang sembang awam & kawalan had masa penjaga.
+              <div class="mt-4 p-2.5 sm:p-3 rounded-2xl bg-purple-100/90 border border-purple-300 text-xs font-bold text-slate-800">
+                Jangan risau, JawiPro adalah zon selamat kanak-kanak!
               </div>
             </div>
           </div>
 
-          <div class="w-full">${getVillageSceneryHeaderSVG()}</div>
+          <div class="h-2 sm:h-4"></div>
         </div>
       `;
     }
 
     /*************************************************************************
-     * 11. HALAMAN PROFIL MURID (LATAR SAWAH PADI HIJAU MUDA & BINGKAI KUNING)
+     * 11. HALAMAN PROFIL MURID
      *************************************************************************/
     function viewProfileSelectScreen() {
-      const avatars = ['👦', '👧', '🦁', '🐱', '🐰', '🐼', '🐯', '🦊'];
+      const avatarOptions = [
+        { emoji: '🧑🏻', label: 'Handsome boy' },
+        { emoji: '👩🏻', label: 'Pretty girl' },
+        { emoji: '🦁', label: 'Simba Berani' },
+        { emoji: '🐱', label: 'Oyen Comel' },
+        { emoji: '🐰', label: 'Cici Bunny' },
+        { emoji: '🐼', label: 'Panda Manja' },
+        { emoji: '🐯', label: 'Rimba Hero' },
+        { emoji: '🦊', label: 'Foxy Bijak' }
+      ];
       return `
-        <div class="min-h-screen bg-sawah-padi p-4 sm:p-6">
+        <div class="min-h-[100dvh] bg-mainbg-photo p-4 sm:p-6">
           <div class="max-w-4xl mx-auto space-y-5 animate-pop">
             <div class="flex items-center justify-between">
               <button onclick="goPage('roleSelect')" class="btn-roblox btn-cream px-4 py-2.5 text-xs sm:text-sm">← Kembali</button>
-              <span class="px-4 py-1.5 rounded-full bg-white/90 border-2 border-amber-600 font-display font-bold text-sm text-slate-900">
-                🌾 Sawah Padi Profil Murid
-              </span>
             </div>
 
-            <!-- Senarai Kad Profil Murid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               ${state.students.map(s => `
                 <div class="card-block-3d p-5 flex items-center justify-between gap-4">
@@ -1444,7 +1422,6 @@
               `).join('')}
             </div>
 
-            <!-- Cipta Profil Murid Baharu -->
             <div class="card-block-3d p-5 sm:p-6">
               <h3 class="font-display text-xl font-bold text-slate-900 mb-3">➕ Tambah Profil Murid Baharu</h3>
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1463,12 +1440,12 @@
                 <div>
                   <label class="block text-xs font-extrabold text-slate-800 mb-1">Avatar Kartun</label>
                   <select id="inpStuAvatar" class="w-full px-3 py-2.5 rounded-xl border-2 border-amber-500 bg-white font-bold text-sm text-slate-900">
-                    ${avatars.map(a => `<option value="${a}">${a} Watak Comel</option>`).join('')}
+                    ${avatarOptions.map(a => `<option value="${a.emoji}">${a.emoji} ${a.label}</option>`).join('')}
                   </select>
                 </div>
               </div>
               <button onclick="addNewStudent()" class="btn-roblox btn-leaf-green mt-4 px-6 py-3 text-sm font-display">
-                Simpan Profil & Masuk Kampung 🚀
+                Simpan & teruskan!
               </button>
             </div>
           </div>
@@ -1526,7 +1503,7 @@
     }
 
     /*************************************************************************
-     * 12. HALAMAN MENU UTAMA (KAWASAN SUNGAI TEPI RUMAH KAMPUNG)
+     * 12. HALAMAN MENU UTAMA
      *************************************************************************/
     function viewMainMenuKampung() {
       const stu = activeStudent();
@@ -1540,12 +1517,7 @@
       ];
 
       return `
-        <div class="min-h-screen bg-sungai-kampung relative overflow-hidden flex flex-col justify-between">
-          <!-- Animasi Pepatung & Burung Terbang -->
-          <div class="fixed top-20 left-0 pointer-events-none z-10 animate-dragonfly text-2xl">🪰✨</div>
-          <div class="fixed top-12 left-0 pointer-events-none z-10 animate-bird text-2xl">🕊️</div>
-
-          <!-- Bar Navigasi Atas (Profil, Dashboard Bidai, Settings) -->
+        <div class="min-h-[100dvh] bg-livingroom-photo relative overflow-hidden flex flex-col justify-between pb-6">
           <header class="relative z-20 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-3 flex flex-wrap items-center justify-between gap-2">
             <button onclick="goPage('profileSelect')" class="btn-roblox btn-cream px-3.5 py-2 text-xs sm:text-sm flex items-center gap-2">
               <span class="text-lg">${stu.avatar}</span>
@@ -1565,12 +1537,12 @@
             </div>
           </header>
 
-          <!-- Tengah: Aiman & 5 Kad Menu Utama Besar -->
-          <div class="relative z-20 max-w-5xl w-full mx-auto px-4 my-4 animate-pop">
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mb-4 text-center sm:text-left">
-              ${getAimanSVG('w-24 h-28 sm:w-28 sm:h-32 shrink-0', true)}
-              <div class="bg-white/95 px-5 py-3.5 rounded-3xl border-3 border-amber-600 shadow-lg">
-                <div class="text-xs font-black text-emerald-700 uppercase">Hab Kampung Sungai JawiPro</div>
+          <div class="relative z-20 max-w-5xl w-full mx-auto px-4 my-auto py-4 animate-pop">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-5 text-center sm:text-left">
+              <img src="https://raw.githubusercontent.com/syfqhnasir/JawiPro/42ca97098ecc6ae5aeed68abfc94398358754867/assets/extralogo.png" alt="Logo JawiPro"
+                class="w-20 sm:w-24 md:w-28 h-auto object-contain shrink-0 select-none drop-shadow-md" />
+              <div class="bg-white/95 px-5 py-3.5 rounded-[2rem] border-3 border-purple-400 shadow-lg">
+                <div class="text-xs sm:text-sm font-black text-purple-700">Selamat Datang ke JawiPro!</div>
                 <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Jom pilih pengembaraan Jawi hari ini, ${stu.name}!</h1>
               </div>
             </div>
@@ -1578,7 +1550,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${mainCards.map(c => `
                 <button onclick="goPage('${c.page}')"
-                  class="btn-roblox ${c.btnClass} p-5 text-left flex flex-col justify-between min-h-[145px]">
+                  class="btn-roblox ${c.btnClass} !rounded-[2rem] p-5 text-left flex flex-col justify-between min-h-[145px]">
                   <div class="flex items-center justify-between">
                     <span class="text-4xl bg-white/85 w-14 h-14 rounded-2xl flex items-center justify-center border-2 border-slate-800/20 shadow-sm">${c.icon}</span>
                     <span class="px-3 py-1 rounded-full bg-white/90 text-slate-900 text-xs font-black">${c.sub}</span>
@@ -1590,9 +1562,8 @@
                 </button>
               `).join('')}
 
-              <!-- Kad Koleksi Ganjaran -->
               <button onclick="goPage('rewards')"
-                class="btn-roblox btn-cream p-5 text-left flex flex-col justify-between min-h-[145px]">
+                class="btn-roblox btn-cream !rounded-[2rem] p-5 text-left flex flex-col justify-between min-h-[145px]">
                 <div class="flex items-center justify-between">
                   <span class="text-4xl bg-yellow-200 w-14 h-14 rounded-2xl flex items-center justify-center border-2 border-amber-600">🏆</span>
                   <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-black">${stu.unlockedBadges.length}/6 Lencana</span>
@@ -1603,16 +1574,6 @@
                 </div>
               </button>
             </div>
-          </div>
-
-          <!-- Bawah: Pemandangan Kampung + Ayam & Kucing Oren -->
-          <div class="relative z-10 w-full">
-            <div class="max-w-5xl mx-auto px-6 flex justify-between items-end text-2xl sm:text-3xl -mb-3">
-              <span>🐓🐣🌿</span>
-              <span>🌉🐟🪷</span>
-              <span>🐈🍊🌺</span>
-            </div>
-            ${getVillageSceneryHeaderSVG()}
           </div>
         </div>
       `;
@@ -1667,7 +1628,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-${cfg.cards.length} gap-5">
               ${cfg.cards.map(c => `
-                <button onclick="goPage('${c.page}')" class="btn-roblox btn-cream p-6 text-left flex flex-col justify-between">
+                <button onclick="goPage('${c.page}')" class="btn-roblox btn-cream !rounded-[2rem] p-6 text-left flex flex-col justify-between">
                   <div class="w-16 h-16 rounded-2xl bg-yellow-300 border-2 border-amber-700 text-4xl flex items-center justify-center shadow">${c.icon}</div>
                   <div class="mt-4">
                     <h2 class="font-display text-2xl font-bold text-slate-900">${c.title}</h2>
@@ -1683,12 +1644,11 @@
     }
 
     /*************************************************************************
-     * 14. TAHAP 1.1: KENALI HURUF HIJAIYAH + KANVAS SURIH TEPAT DPI-SCALED
+     * 14. TAHAP 1.1: KENALI HURUF HIJAIYAH + KANVAS SURIH
      *************************************************************************/
-    let selectedLetterIndex = 0;
-
     function viewTahap1Huruf() {
-      const L = JAWI_37_LETTERS[selectedLetterIndex];
+      const idx = uiState.selectedLetterIndex;
+      const L = JAWI_37_LETTERS[idx];
       const stu = activeStudent();
 
       return `
@@ -1703,11 +1663,10 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-              <!-- Kad Huruf & Audio -->
               <div class="lg:col-span-5 card-block-3d p-5 text-center flex flex-col justify-between">
                 <div>
                   <span class="px-3 py-1 rounded-full bg-yellow-300 border border-amber-700 text-xs font-black text-slate-900">
-                    Huruf ${selectedLetterIndex + 1} / ${JAWI_37_LETTERS.length}
+                    Huruf ${idx + 1} / ${JAWI_37_LETTERS.length}
                   </span>
                   <div class="mt-3 w-36 h-36 mx-auto rounded-3xl bg-white border-4 border-emerald-600 flex items-center justify-center shadow-inner">
                     <span class="jawi-text text-8xl font-bold text-slate-900">${L.char}</span>
@@ -1738,7 +1697,6 @@
                 </div>
               </div>
 
-              <!-- Kanvas Surih Huruf Digital (Tepat 100% di bawah jari) -->
               <div class="lg:col-span-7 card-block-3d p-4 sm:p-5 flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
                   <h3 class="font-display text-lg font-bold text-slate-900">✍️ Ruang Surih Huruf "${L.name}"</h3>
@@ -1755,23 +1713,22 @@
                   <button onclick="clearTraceCanvas('traceCanvas1', '${L.char}', 'traceFeedback1')" class="btn-roblox btn-cream py-2.5 text-xs">🧹 Padam</button>
                   <button onclick="evaluateTraceCanvas('traceCanvas1', '${L.char}', 'traceFeedback1')" class="btn-roblox btn-sky py-2.5 text-xs">🔍 Semak Surih</button>
                   <button onclick="saveTraceWork('traceCanvas1', '${L.char}', '${L.name}')" class="btn-roblox btn-gold py-2.5 text-xs">💾 Simpan</button>
-                  <button onclick="selectedLetterIndex=(selectedLetterIndex+1)%JAWI_37_LETTERS.length; renderApp()" class="btn-roblox btn-leaf-green py-2.5 text-xs">Seterusnya →</button>
+                  <button onclick="uiState.selectedLetterIndex=(uiState.selectedLetterIndex+1)%JAWI_37_LETTERS.length; renderApp()" class="btn-roblox btn-leaf-green py-2.5 text-xs">Seterusnya →</button>
                 </div>
               </div>
             </div>
 
-            <!-- Papan Kekunci 37 Huruf Jawi (RTL) -->
             <div class="card-block-3d p-4">
               <div class="flex justify-between items-center mb-2">
                 <span class="font-display text-base font-bold text-slate-900">Pilih Mana-Mana 37 Huruf Jawi:</span>
                 <span class="text-xs font-black text-emerald-800">Dikuasai: ${stu.learnedLetters.length}/37</span>
               </div>
               <div dir="rtl" class="grid grid-cols-5 sm:grid-cols-9 md:grid-cols-12 gap-2">
-                ${JAWI_37_LETTERS.map((item, idx) => {
-                  const sel = idx === selectedLetterIndex;
+                ${JAWI_37_LETTERS.map((item, i) => {
+                  const sel = i === idx;
                   const done = stu.learnedLetters.includes(item.char);
                   return `
-                    <button onclick="selectedLetterIndex=${idx}; MalayKidVoiceEngine.speak('Huruf ${item.phonetic}'); renderApp()"
+                    <button onclick="uiState.selectedLetterIndex=${i}; MalayKidVoiceEngine.speak('Huruf ${item.phonetic}'); renderApp()"
                       class="p-2 rounded-xl border-2 text-center transition ${sel ? 'bg-yellow-300 border-amber-800 scale-105 shadow' : done ? 'bg-emerald-100 border-emerald-600' : 'bg-white border-slate-300 hover:bg-amber-50'}">
                       <div class="jawi-text text-2xl font-bold text-slate-900 leading-tight">${item.char}</div>
                       <div class="text-[9px] font-black text-slate-700 truncate">${item.name}</div>
@@ -1799,23 +1756,28 @@
       renderApp();
     }
 
-    // ENJIN KANVAS SURIH & MENULIS (DPI SCALING + GETBOUNDINGCLIENTRECT + POINTER EVENTS)
+    // ENJIN KANVAS SURIH & MENULIS (SATU FUNGSI PEMBANTU TEKS PANDUAN)
     const canvasRegistry = {};
+    let activeResizeHandler = null;
+
+    function drawGuideTextOnContext(ctx, guideText, w, h, fillStyle) {
+      const fontSize = guideText.length > 3 ? Math.min(82, h * 0.34) : Math.min(132, h * 0.52);
+      ctx.font = `bold ${fontSize}px "Noto Naskh Arabic", serif`;
+      ctx.fillStyle = fillStyle;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(guideText, w / 2, h * 0.52);
+    }
 
     function setupTraceCanvas(canvasId, guideText) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
 
-      const stateObj = {
-        guideText,
-        drawing: false,
-        lastX: 0,
-        lastY: 0,
-        strokePoints: 0
-      };
+      const stateObj = { guideText, drawing: false, lastX: 0, lastY: 0, strokePoints: 0 };
       canvasRegistry[canvasId] = stateObj;
 
       function resizeCanvas() {
+        if (!document.body.contains(canvas)) return;
         const rect = canvas.getBoundingClientRect();
         if (rect.width === 0 || rect.height === 0) return;
         const dpr = window.devicePixelRatio || 1;
@@ -1828,14 +1790,13 @@
       }
 
       resizeCanvas();
-      window.onresize = resizeCanvas;
+      if (activeResizeHandler) window.removeEventListener('resize', activeResizeHandler);
+      activeResizeHandler = resizeCanvas;
+      window.addEventListener('resize', activeResizeHandler);
 
       function getAccurateCoords(e) {
         const rect = canvas.getBoundingClientRect();
-        return {
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top
-        };
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
       }
 
       canvas.onpointerdown = (e) => {
@@ -1886,7 +1847,6 @@
 
       ctx.clearRect(0, 0, w, h);
 
-      // Garisan buku latihan Jawi
       ctx.save();
       ctx.setLineDash([7, 6]);
       ctx.strokeStyle = '#CBD5E1';
@@ -1899,7 +1859,6 @@
       });
       ctx.restore();
 
-      // Garis asas biru
       ctx.strokeStyle = '#38BDF8';
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -1907,14 +1866,8 @@
       ctx.lineTo(w - 16, h * 0.68);
       ctx.stroke();
 
-      // Bayangan huruf panduan surih
       ctx.save();
-      const fontSize = guideText.length > 3 ? Math.min(82, h * 0.34) : Math.min(132, h * 0.52);
-      ctx.font = `bold ${fontSize}px "Noto Naskh Arabic", serif`;
-      ctx.fillStyle = 'rgba(234, 179, 8, 0.26)';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(guideText, w / 2, h * 0.52);
+      drawGuideTextOnContext(ctx, guideText, w, h, 'rgba(234, 179, 8, 0.26)');
       ctx.restore();
     }
 
@@ -1928,7 +1881,6 @@
       if (fb) fb.classList.add('hidden');
     }
 
-    // Penilaian Telus & Jujur Berdasarkan Liputan Piksel Sebenar
     function evaluateTraceCanvas(canvasId, guideText, fbId) {
       const canvas = document.getElementById(canvasId);
       const fb = document.getElementById(fbId);
@@ -1948,15 +1900,8 @@
       ref.height = canvas.height;
       const rCtx = ref.getContext('2d');
       const dpr = window.devicePixelRatio || 1;
-      const w = canvas.width / dpr;
-      const h = canvas.height / dpr;
       rCtx.scale(dpr, dpr);
-      const fontSize = guideText.length > 3 ? Math.min(82, h * 0.34) : Math.min(132, h * 0.52);
-      rCtx.font = `bold ${fontSize}px "Noto Naskh Arabic", serif`;
-      rCtx.fillStyle = '#000000';
-      rCtx.textAlign = 'center';
-      rCtx.textBaseline = 'middle';
-      rCtx.fillText(guideText, w / 2, h * 0.52);
+      drawGuideTextOnContext(rCtx, guideText, canvas.width / dpr, canvas.height / dpr, '#000000');
 
       const uData = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
       const rData = rCtx.getImageData(0, 0, ref.width, ref.height).data;
@@ -1967,7 +1912,6 @@
 
       for (let i = 0; i < rData.length; i += 16) {
         const inGuide = rData[i + 3] > 60;
-        // Kesan dakwat hijau gelap pengguna (#15803D -> R~21, G~128, B~61)
         const isGreenInk = uData[i] < 80 && uData[i + 1] > 90 && uData[i + 2] < 100;
         if (inGuide) {
           targetPx++;
@@ -2008,15 +1952,13 @@
     }
 
     /*************************************************************************
-     * 15. TAHAP 1.2: PADANAN ASAS (HURUF, GAMBAR & BUNYI RAWAK TIDAK SELARI)
+     * 15. TAHAP 1.2: PADANAN ASAS
      *************************************************************************/
-    let t1PadanMode = 'gambar';
-    let t1PadanRound = 0;
-
     function viewTahap1Padan() {
-      const sampleLetters = JAWI_37_LETTERS.filter(l => l.exRumi).slice(t1PadanRound * 4, t1PadanRound * 4 + 4);
+      const sampleLetters = JAWI_37_LETTERS.filter(l => l.exRumi).slice(uiState.t1PadanRound * 4, uiState.t1PadanRound * 4 + 4);
       const target = sampleLetters[0];
-      const shuffledChoices = [...sampleLetters].sort(() => 0.5 - Math.random());
+      const shuffledChoices = shuffleArray(sampleLetters);
+      const mode = uiState.t1PadanMode;
 
       return `
         <div class="min-h-screen bg-kampung-yard p-4 sm:p-6">
@@ -2024,29 +1966,29 @@
             <div class="flex items-center justify-between">
               <button onclick="goPage('tahap1_menu')" class="btn-roblox btn-cream px-4 py-2 text-xs sm:text-sm">← Kembali Tahap 1</button>
               <div class="flex gap-1.5">
-                <button onclick="t1PadanMode='huruf'; renderApp()" class="btn-roblox ${t1PadanMode === 'huruf' ? 'btn-gold' : 'btn-cream'} px-3 py-1.5 text-xs">Huruf Sama</button>
-                <button onclick="t1PadanMode='gambar'; renderApp()" class="btn-roblox ${t1PadanMode === 'gambar' ? 'btn-gold' : 'btn-cream'} px-3 py-1.5 text-xs">Huruf & Gambar</button>
-                <button onclick="t1PadanMode='bunyi'; renderApp()" class="btn-roblox ${t1PadanMode === 'bunyi' ? 'btn-gold' : 'btn-cream'} px-3 py-1.5 text-xs">Huruf & Bunyi</button>
+                <button onclick="uiState.t1PadanMode='huruf'; renderApp()" class="btn-roblox ${mode === 'huruf' ? 'btn-gold' : 'btn-cream'} px-3 py-1.5 text-xs">Huruf Sama</button>
+                <button onclick="uiState.t1PadanMode='gambar'; renderApp()" class="btn-roblox ${mode === 'gambar' ? 'btn-gold' : 'btn-cream'} px-3 py-1.5 text-xs">Huruf & Gambar</button>
+                <button onclick="uiState.t1PadanMode='bunyi'; renderApp()" class="btn-roblox ${mode === 'bunyi' ? 'btn-gold' : 'btn-cream'} px-3 py-1.5 text-xs">Huruf & Bunyi</button>
               </div>
             </div>
 
             <div class="card-block-3d p-6 text-center">
               <h2 class="font-display text-2xl font-bold text-slate-900">🔗 Latihan Padanan Asas Jawi</h2>
               <p class="text-xs font-bold text-slate-700 mt-1">
-                ${t1PadanMode === 'huruf' ? 'Pilih huruf Jawi yang sama dengan huruf di bawah:' :
-                  t1PadanMode === 'gambar' ? 'Pilih huruf awal bagi gambar di bawah:' :
+                ${mode === 'huruf' ? 'Pilih huruf Jawi yang sama dengan huruf di bawah:' :
+                  mode === 'gambar' ? 'Pilih huruf awal bagi gambar di bawah:' :
                   'Tekan butang dengar dan pilih huruf yang disebut:'}
               </p>
 
               <div class="my-5 inline-flex flex-col items-center justify-center p-6 rounded-3xl bg-white border-4 border-amber-500 shadow">
-                ${t1PadanMode === 'huruf' ? `<span class="jawi-text text-7xl font-bold text-slate-900">${target.char}</span>` :
-                  t1PadanMode === 'gambar' ? `<span class="text-7xl">${target.icon}</span><span class="font-display text-xl font-bold mt-2">${target.exRumi}</span>` :
+                ${mode === 'huruf' ? `<span class="jawi-text text-7xl font-bold text-slate-900">${target.char}</span>` :
+                  mode === 'gambar' ? `<span class="text-7xl">${target.icon}</span><span class="font-display text-xl font-bold mt-2">${target.exRumi}</span>` :
                   `<button onclick="MalayKidVoiceEngine.speak('Huruf ${target.phonetic}')" class="btn-roblox btn-sky px-6 py-4 text-lg">🔊 Dengar Bunyi Huruf</button>`}
               </div>
 
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto">
                 ${shuffledChoices.map(c => `
-                  <button onclick="checkT1Padan('${c.char === target.char}')"
+                  <button onclick="checkT1Padan(${c.char === target.char})"
                     class="btn-roblox btn-cream py-5 jawi-text text-5xl font-bold text-slate-900 hover:bg-yellow-100">
                     ${c.char}
                   </button>
@@ -2058,12 +2000,12 @@
       `;
     }
 
-    function checkT1Padan(isOkStr) {
-      if (isOkStr === 'true') {
+    function checkT1Padan(isOk) {
+      if (isOk) {
         SoundManager.playCorrect();
         MalayKidVoiceEngine.speakRandomPraise(true);
         awardStudentProgress({ xp: 20, stars: 1, reason: 'Padanan Asas Betul', missionKey: 'huruf' });
-        t1PadanRound = (t1PadanRound + 1) % 7;
+        uiState.t1PadanRound = (uiState.t1PadanRound + 1) % 7;
         renderApp();
       } else {
         SoundManager.playWrong();
@@ -2174,10 +2116,9 @@
       { type: 'Perkataan Mudah', jawi: 'سکوله', rumi: 'Perkataan: Sekolah' },
       { type: 'Perkataan Mudah', jawi: 'رومه', rumi: 'Perkataan: Rumah' }
     ];
-    let writeStage2Idx = 0;
 
     function viewTahap2Menulis() {
-      const item = WRITING_STAGE2_ITEMS[writeStage2Idx % WRITING_STAGE2_ITEMS.length];
+      const item = WRITING_STAGE2_ITEMS[uiState.writeStage2Idx % WRITING_STAGE2_ITEMS.length];
       return `
         <div class="min-h-screen bg-kampung-yard p-4 sm:p-6">
           <div class="max-w-4xl mx-auto space-y-4 animate-pop">
@@ -2205,7 +2146,7 @@
                 <button onclick="clearTraceCanvas('writeCanvas2', '${item.jawi}', 'writeFb2')" class="btn-roblox btn-cream py-2.5 text-xs">🧹 Padam</button>
                 <button onclick="evaluateTraceCanvas('writeCanvas2', '${item.jawi}', 'writeFb2')" class="btn-roblox btn-sky py-2.5 text-xs">🔍 Semak</button>
                 <button onclick="saveTraceWork('writeCanvas2', '${item.jawi}', '${item.rumi}')" class="btn-roblox btn-gold py-2.5 text-xs">💾 Simpan</button>
-                <button onclick="writeStage2Idx++; renderApp()" class="btn-roblox btn-leaf-green py-2.5 text-xs">Seterusnya →</button>
+                <button onclick="uiState.writeStage2Idx++; renderApp()" class="btn-roblox btn-leaf-green py-2.5 text-xs">Seterusnya →</button>
               </div>
             </div>
           </div>
@@ -2216,10 +2157,8 @@
     /*************************************************************************
      * 17. TAHAP 3: MEMBACA AYAT, DIALOG & CERITA KANAK-KANAK
      *************************************************************************/
-    let activePassageIdx = 0;
-
     function viewTahap3Ayat() {
-      const p = READING_PASSAGES[activePassageIdx % READING_PASSAGES.length];
+      const p = READING_PASSAGES[uiState.activePassageIdx % READING_PASSAGES.length];
       return `
         <div class="min-h-screen bg-kampung-yard p-4 sm:p-6">
           <div class="max-w-3xl mx-auto space-y-5 animate-pop">
@@ -2227,7 +2166,7 @@
               <button onclick="goPage('tahap3_menu')" class="btn-roblox btn-cream px-4 py-2 text-xs sm:text-sm">← Kembali Tahap 3</button>
               <div class="flex gap-1.5">
                 ${READING_PASSAGES.map((item, i) => `
-                  <button onclick="activePassageIdx=${i}; renderApp()" class="btn-roblox ${activePassageIdx === i ? 'btn-gold' : 'btn-cream'} px-3 py-1.5 text-xs">
+                  <button onclick="uiState.activePassageIdx=${i}; renderApp()" class="btn-roblox ${uiState.activePassageIdx === i ? 'btn-gold' : 'btn-cream'} px-3 py-1.5 text-xs">
                     ${item.category}
                   </button>
                 `).join('')}
@@ -2282,7 +2221,7 @@
     }
 
     /*************************************************************************
-     * 18. MODUL JAWI GAMES (9 PERMAINAN + 50 SOALAN UNIK + PEMARKAHAN)
+     * 18. MODUL JAWI GAMES (9 PERMAINAN)
      *************************************************************************/
     let gEngine = {
       id: null,
@@ -2291,15 +2230,12 @@
       streak: 0,
       round: 0,
       batch: [],
-      // Game 2
       g2Pairs: [],
       g2SelLeft: null,
       g2Matched: [],
       g2RoundMistakes: 0,
-      // Game 3
       g3Chosen: [],
       g3HintUsed: false,
-      // Game 6 Memory
       g6Mode: 'huruf_rumi',
       g6GridSize: 6,
       g6Cards: [],
@@ -2308,10 +2244,8 @@
       g6Moves: 0,
       g6Peeking: false,
       g6WigglePair: null,
-      // Game 8 Blitz
       g8Time: 60,
       g8Timer: null,
-      // Game 9 Word Search
       g9Grid: [],
       g9Size: 6,
       g9Targets: [],
@@ -2324,10 +2258,7 @@
       if (openId && gEngine.id !== openId) {
         initGameSession(openId);
       }
-
-      if (gEngine.id) {
-        return renderGameArena();
-      }
+      if (gEngine.id) return renderGameArena();
 
       const cards = [
         { id: 1, title: 'Cari Huruf', sub: '10 Soalan • Audio Aiman', icon: '🔎', btn: 'btn-leaf-green text-white' },
@@ -2354,7 +2285,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               ${cards.map(c => `
-                <button onclick="initGameSession(${c.id}); renderApp()" class="btn-roblox ${c.btn} p-5 text-left flex flex-col justify-between">
+                <button onclick="initGameSession(${c.id}); renderApp()" class="btn-roblox ${c.btn} !rounded-[2rem] p-5 text-left flex flex-col justify-between">
                   <div class="flex items-center justify-between">
                     <span class="text-4xl bg-white/90 w-14 h-14 rounded-2xl flex items-center justify-center border-2 border-slate-800/20">${c.icon}</span>
                     <span class="px-3 py-1 rounded-full bg-white/90 text-slate-900 text-xs font-black">GAME ${c.id}</span>
@@ -2372,14 +2303,14 @@
     }
 
     function exitGameArena() {
-      if (gEngine.g8Timer) clearInterval(gEngine.g8Timer);
+      clearTransientTimers();
       gEngine.id = null;
       state.subParam = null;
       renderApp();
     }
 
     function initGameSession(id) {
-      if (gEngine.g8Timer) clearInterval(gEngine.g8Timer);
+      clearTransientTimers();
       gEngine.id = id;
       gEngine.score = 0;
       gEngine.streak = 0;
@@ -2387,9 +2318,9 @@
 
       if (id === 1) {
         gEngine.maxBase = 1000;
-        gEngine.batch = [...JAWI_37_LETTERS].sort(() => 0.5 - Math.random()).slice(0, 10);
+        gEngine.batch = shuffleArray(JAWI_37_LETTERS).slice(0, 10);
       } else if (id === 2) {
-        gEngine.maxBase = 1000; // 20 pasangan x 50
+        gEngine.maxBase = 1000;
         gEngine.batch = getUniqueSessionBatch('g2_pairs', GAME2_50_PAIRS, 20);
         loadGame2SubRound();
       } else if (id === 3) {
@@ -2407,17 +2338,17 @@
         setupMemoryBoard('huruf_rumi', 6);
       } else if (id === 7) {
         gEngine.maxBase = 1000;
-        gEngine.batch = [...state.wordsBank].sort(() => 0.5 - Math.random()).slice(0, 10);
+        gEngine.batch = shuffleArray(state.wordsBank).slice(0, 10);
       } else if (id === 8) {
         gEngine.maxBase = 1200;
         gEngine.g8Time = 60;
-        gEngine.batch = [...state.wordsBank].sort(() => 0.5 - Math.random());
+        gEngine.batch = shuffleArray(state.wordsBank);
         gEngine.g8Timer = setInterval(() => {
           gEngine.g8Time--;
           const el = document.getElementById('g8Clock');
           if (el) el.textContent = gEngine.g8Time + 's';
           if (gEngine.g8Time <= 0) {
-            clearInterval(gEngine.g8Timer);
+            clearTransientTimers();
             concludeGameSession('Game 8: Cabaran Pantas');
           }
         }, 1000);
@@ -2448,27 +2379,23 @@
       const cards = [];
 
       if (mode === 'huruf_rumi') {
-        const picks = [...JAWI_37_LETTERS].sort(() => 0.5 - Math.random()).slice(0, pairCount);
-        picks.forEach((l, i) => {
+        shuffleArray(JAWI_37_LETTERS).slice(0, pairCount).forEach((l, i) => {
           cards.push({ uid: `m_${i}_a`, pid: i, text: l.char, say: l.phonetic, isJawi: true });
           cards.push({ uid: `m_${i}_b`, pid: i, text: l.name, say: l.phonetic, isJawi: false });
         });
       } else if (mode === 'tunggal_sambung') {
-        const picks = JAWI_37_LETTERS.filter(l => l.conn).sort(() => 0.5 - Math.random()).slice(0, pairCount);
-        picks.forEach((l, i) => {
+        shuffleArray(JAWI_37_LETTERS.filter(l => l.conn)).slice(0, pairCount).forEach((l, i) => {
           cards.push({ uid: `m_${i}_a`, pid: i, text: l.char, say: l.phonetic, isJawi: true });
           cards.push({ uid: `m_${i}_b`, pid: i, text: l.mid, say: l.phonetic, isJawi: true });
         });
       } else {
-        const picks = [...state.wordsBank].sort(() => 0.5 - Math.random()).slice(0, pairCount);
-        picks.forEach((w, i) => {
+        shuffleArray(state.wordsBank).slice(0, pairCount).forEach((w, i) => {
           cards.push({ uid: `m_${i}_a`, pid: i, text: w.jawi, say: w.rumi, isJawi: true });
           cards.push({ uid: `m_${i}_b`, pid: i, text: `${w.icon} ${w.rumi}`, say: w.rumi, isJawi: false });
         });
       }
 
-      gEngine.g6Cards = cards.sort(() => 0.5 - Math.random());
-      // Intipan Awal 3 Saat (Peek Mode)
+      gEngine.g6Cards = shuffleArray(cards);
       gEngine.g6Peeking = true;
       MalayKidVoiceEngine.speak('Ingat kedudukan kad ini!');
       setTimeout(() => {
@@ -2487,14 +2414,12 @@
       gEngine.g9StartTime = Date.now();
 
       const grid = Array.from({ length: size }, () => Array(size).fill(''));
-      const candidates = state.wordsBank.filter(w => w.letters.length >= 3 && w.letters.length <= size - 1)
-        .sort(() => 0.5 - Math.random()).slice(0, 4);
+      const candidates = shuffleArray(state.wordsBank.filter(w => w.letters.length >= 3 && w.letters.length <= size - 1)).slice(0, 4);
       gEngine.g9Targets = candidates;
 
       candidates.forEach((word, idx) => {
         const chars = word.letters;
         const row = idx % size;
-        // Susun melintang dari KANAN ke KIRI (col mula di sebelah kanan, bergerak ke kiri: col - k)
         const startCol = size - 1;
         for (let k = 0; k < chars.length; k++) {
           grid[row][startCol - k] = chars[k];
@@ -2513,7 +2438,7 @@
     }
 
     function concludeGameSession(gameName) {
-      if (gEngine.g8Timer) clearInterval(gEngine.g8Timer);
+      clearTransientTimers();
       const ratio = gEngine.score / gEngine.maxBase;
       const pct = Math.min(100, Math.round(ratio * 100));
       let stars = 1;
@@ -2544,17 +2469,35 @@
       renderApp();
     }
 
+    // Satu pembantu umum untuk menyemak jawapan pusingan permainan 10-soalan (Game 1, 4, 5, 7)
+    function submitGameChoice(isCorrect, gameLabel, basePts, streakBonus = 0) {
+      if (isCorrect) {
+        SoundManager.playCorrect();
+        gEngine.streak++;
+        gEngine.score += basePts + (streakBonus && gEngine.streak >= 2 ? streakBonus : 0);
+        MalayKidVoiceEngine.speakRandomPraise(true);
+      } else {
+        SoundManager.playWrong();
+        gEngine.streak = 0;
+        MalayKidVoiceEngine.speakRandomPraise(false);
+        if (gEngine.id === 1) {
+          showToast('Cuba pilih huruf yang betul!', 'warn');
+          return;
+        }
+      }
+      if (gEngine.round >= 9) concludeGameSession(gameLabel);
+      else { gEngine.round++; renderApp(); }
+    }
+
     function renderGameArena() {
       const id = gEngine.id;
       const starBarPct = Math.min(100, Math.round((gEngine.score / gEngine.maxBase) * 100));
-
       let gameHtml = '';
 
-      // GAME 1: CARI HURUF
       if (id === 1) {
         const target = gEngine.batch[gEngine.round];
-        const dist = JAWI_37_LETTERS.filter(l => l.char !== target.char).sort(() => 0.5 - Math.random()).slice(0, 5);
-        const opts = [target, ...dist].sort(() => 0.5 - Math.random());
+        const dist = shuffleArray(JAWI_37_LETTERS.filter(l => l.char !== target.char)).slice(0, 5);
+        const opts = shuffleArray([target, ...dist]);
 
         gameHtml = `
           <div class="text-center">
@@ -2565,17 +2508,14 @@
             </div>
             <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mt-4">
               ${opts.map(o => `
-                <button onclick="answerG1('${o.char === target.char}')" class="btn-roblox btn-cream py-5 jawi-text text-5xl font-bold text-slate-900 hover:bg-yellow-100">
+                <button onclick="submitGameChoice(${o.char === target.char}, 'Game 1: Cari Huruf', 120)" class="btn-roblox btn-cream py-5 jawi-text text-5xl font-bold text-slate-900 hover:bg-yellow-100">
                   ${o.char}
                 </button>
               `).join('')}
             </div>
           </div>
         `;
-      }
-
-      // GAME 2: PADANKAN JAWI (50 PASANGAN UNIK)
-      else if (id === 2) {
+      } else if (id === 2) {
         const rightCols = [...gEngine.g2Pairs].sort((a, b) => a.right.localeCompare(b.right));
         gameHtml = `
           <div class="text-center">
@@ -2607,10 +2547,7 @@
             </div>
           </div>
         `;
-      }
-
-      // GAME 3: SUSUN HURUF (50 PERKATAAN UNIK)
-      else if (id === 3) {
+      } else if (id === 3) {
         const w = gEngine.batch[gEngine.round];
         const scrambled = [...w.letters].sort((a, b) => b.localeCompare(a));
         gameHtml = `
@@ -2639,12 +2576,11 @@
             </div>
           </div>
         `;
-      }
-
-      // GAME 4: TEKA GAMBAR (50 GAMBAR UNIK TANPA RUMI) & GAME 5: RUMI KE JAWI (50 SOALAN UNIK)
-      else if (id === 4 || id === 5) {
+      } else if (id === 4 || id === 5) {
         const w = gEngine.batch[gEngine.round];
-        const choices = [w.jawi, ...w.distractors].sort(() => 0.5 - Math.random());
+        const choices = shuffleArray([w.jawi, ...w.distractors]);
+        const gameLabel = id === 4 ? 'Game 4: Teka Gambar' : 'Game 5: Rumi ke Jawi';
+        const pts = id === 5 ? 120 : 100;
         gameHtml = `
           <div class="text-center">
             <p class="text-xs font-black text-slate-600">Soalan ${gEngine.round + 1} / 10</p>
@@ -2654,7 +2590,7 @@
             }
             <div class="grid grid-cols-2 gap-3 max-w-md mx-auto mt-4">
               ${choices.map(opt => `
-                <button onclick="answerG4G5('${opt === w.jawi}', '${id === 4 ? 'Game 4: Teka Gambar' : 'Game 5: Rumi ke Jawi'}')"
+                <button onclick="submitGameChoice(${opt === w.jawi}, '${gameLabel}', ${pts}, 25)"
                   class="btn-roblox btn-cream py-4 jawi-text text-3xl font-bold text-slate-900 hover:bg-yellow-100">
                   ${opt}
                 </button>
@@ -2662,10 +2598,7 @@
             </div>
           </div>
         `;
-      }
-
-      // GAME 6: JAWI MEMORY
-      else if (id === 6) {
+      } else if (id === 6) {
         const colsClass = gEngine.g6GridSize === 6 ? 'grid-cols-3' : 'grid-cols-4';
         gameHtml = `
           <div class="text-center space-y-3">
@@ -2705,16 +2638,13 @@
             </div>
           </div>
         `;
-      }
-
-      // GAME 7: LENGKAPKAN PERKATAAN
-      else if (id === 7) {
+      } else if (id === 7) {
         const w = gEngine.batch[gEngine.round];
         const missIdx = Math.floor(w.letters.length / 2);
         const targetChar = w.letters[missIdx];
         const masked = w.letters.map((c, i) => i === missIdx ? '⬜' : c).join(' ');
-        const dist = JAWI_37_LETTERS.filter(l => l.char !== targetChar).sort(() => 0.5 - Math.random()).slice(0, 2).map(l => l.char);
-        const opts = [targetChar, ...dist].sort(() => 0.5 - Math.random());
+        const dist = shuffleArray(JAWI_37_LETTERS.filter(l => l.char !== targetChar)).slice(0, 2).map(l => l.char);
+        const opts = shuffleArray([targetChar, ...dist]);
 
         gameHtml = `
           <div class="text-center">
@@ -2724,19 +2654,16 @@
             </div>
             <div class="grid grid-cols-3 gap-3 max-w-sm mx-auto">
               ${opts.map(o => `
-                <button onclick="answerG4G5('${o === targetChar}', 'Game 7: Lengkapkan Perkataan')" class="btn-roblox btn-cream py-4 jawi-text text-4xl font-bold text-slate-900">
+                <button onclick="submitGameChoice(${o === targetChar}, 'Game 7: Lengkapkan Perkataan', 100, 25)" class="btn-roblox btn-cream py-4 jawi-text text-4xl font-bold text-slate-900">
                   ${o}
                 </button>
               `).join('')}
             </div>
           </div>
         `;
-      }
-
-      // GAME 8: CABARAN PANTAS (60 SAAT)
-      else if (id === 8) {
+      } else if (id === 8) {
         const w = gEngine.batch[gEngine.round % gEngine.batch.length];
-        const opts = [w.jawi, w.distractors[0], w.distractors[1]].sort(() => 0.5 - Math.random());
+        const opts = shuffleArray([w.jawi, w.distractors[0], w.distractors[1]]);
         const mult = gEngine.streak >= 5 ? '×2.0' : gEngine.streak >= 3 ? '×1.5' : '×1.0';
 
         gameHtml = `
@@ -2748,17 +2675,14 @@
             <h3 class="font-display text-2xl font-bold text-slate-900 mt-4">Ejaan Jawi bagi "${w.rumi}" ${w.icon}:</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto mt-4">
               ${opts.map(o => `
-                <button onclick="answerG8Blitz('${o === w.jawi}')" class="btn-roblox btn-cream py-4 jawi-text text-3xl font-bold text-slate-900">
+                <button onclick="answerG8Blitz(${o === w.jawi})" class="btn-roblox btn-cream py-4 jawi-text text-3xl font-bold text-slate-900">
                   ${o}
                 </button>
               `).join('')}
             </div>
           </div>
         `;
-      }
-
-      // GAME 9: CARI PERKATAAN (JAWI WORD SEARCH KANAN KE KIRI)
-      else if (id === 9) {
+      } else if (id === 9) {
         gameHtml = `
           <div class="text-center space-y-4">
             <p class="text-xs font-black text-slate-700">Klik huruf dalam grid dari <b>Kanan ke Kiri</b> untuk mencari perkataan tersembunyi!</p>
@@ -2812,20 +2736,6 @@
           </div>
         </div>
       `;
-    }
-
-    function answerG1(okStr) {
-      if (okStr === 'true') {
-        SoundManager.playCorrect();
-        gEngine.score += 120;
-        MalayKidVoiceEngine.speakRandomPraise(true);
-        if (gEngine.round >= 9) concludeGameSession('Game 1: Cari Huruf');
-        else { gEngine.round++; renderApp(); }
-      } else {
-        SoundManager.playWrong();
-        MalayKidVoiceEngine.speakRandomPraise(false);
-        showToast('Cuba pilih huruf yang betul!', 'warn');
-      }
     }
 
     function matchG2Right(rightId) {
@@ -2889,21 +2799,6 @@
       }
     }
 
-    function answerG4G5(okStr, label) {
-      if (okStr === 'true') {
-        SoundManager.playCorrect();
-        gEngine.streak++;
-        gEngine.score += (gEngine.id === 5 ? 120 : 100) + (gEngine.streak >= 2 ? 25 : 0);
-        MalayKidVoiceEngine.speakRandomPraise(true);
-      } else {
-        SoundManager.playWrong();
-        gEngine.streak = 0;
-        MalayKidVoiceEngine.speakRandomPraise(false);
-      }
-      if (gEngine.round >= 9) concludeGameSession(label);
-      else { gEngine.round++; renderApp(); }
-    }
-
     function flipG6Card(idx) {
       if (gEngine.g6Peeking || gEngine.g6Flipped.length >= 2 || gEngine.g6Flipped.includes(idx)) return;
       const card = gEngine.g6Cards[idx];
@@ -2953,8 +2848,8 @@
       }
     }
 
-    function answerG8Blitz(okStr) {
-      if (okStr === 'true') {
+    function answerG8Blitz(isOk) {
+      if (isOk) {
         SoundManager.playCorrect();
         gEngine.streak++;
         const mult = gEngine.streak >= 5 ? 2.0 : gEngine.streak >= 3 ? 1.5 : 1.0;
@@ -2978,7 +2873,6 @@
         gEngine.g9SelectedCells.push(key);
       }
 
-      // Semak perkataan terbentuk
       const formed = gEngine.g9SelectedCells.map(k => {
         const [rr, cc] = k.split('_').map(Number);
         return gEngine.g9Grid[rr][cc];
@@ -3009,7 +2903,7 @@
     }
 
     /*************************************************************************
-     * 19. HALAMAN KUIZ PINTAR (6 KATEGORI, 3 TAHAP, 5–50 SOALAN UNIK, TIMER)
+     * 19. HALAMAN KUIZ PINTAR
      *************************************************************************/
     let quizCfg = {
       cat: 'Mengenal Huruf',
@@ -3030,11 +2924,10 @@
 
     function buildSmartQuizBank(cat, diff, count) {
       const bank = [];
-      // Jana sehingga 50+ soalan unik daripada 37 huruf + 50 perkataan + bank guru
       JAWI_37_LETTERS.forEach((l, i) => {
         if (cat === 'Mengenal Huruf') {
-          const d = JAWI_37_LETTERS.filter(x => x.char !== l.char).sort(() => 0.5 - Math.random()).slice(0, 3);
-          const opts = [l.char, ...d.map(x => x.char)].sort(() => 0.5 - Math.random());
+          const d = shuffleArray(JAWI_37_LETTERS.filter(x => x.char !== l.char)).slice(0, 3);
+          const opts = shuffleArray([l.char, ...d.map(x => x.char)]);
           bank.push({
             id: `qm_${i}`,
             q: `Huruf Jawi manakah yang bernama "${l.name}" (${l.note.split('.')[0]})?`,
@@ -3044,7 +2937,6 @@
             exp: `Huruf ${l.char} ialah ${l.name}. ${l.note}`
           });
         } else if (cat === 'Bentuk Huruf') {
-          const opts = [l.init, l.mid, l.fin, l.char];
           bank.push({
             id: `qb_${i}`,
             q: `Bagaimanakah bentuk huruf "${l.name}" (${l.char}) apabila berada di AWAL perkataan?`,
@@ -3057,7 +2949,7 @@
       });
 
       state.wordsBank.forEach((w, i) => {
-        const opts = [w.jawi, ...w.distractors].sort(() => 0.5 - Math.random());
+        const opts = shuffleArray([w.jawi, ...w.distractors]);
         bank.push({
           id: `qw_${i}`,
           q: `Pilih ejaan Jawi DBP yang tepat bagi perkataan "${w.rumi}" (${w.cat}):`,
@@ -3080,7 +2972,6 @@
       });
 
       state.customTeacherQuizzes.forEach(tq => bank.unshift(tq));
-
       return getUniqueSessionBatch(`quiz_${cat}_${diff}`, bank, count);
     }
 
@@ -3239,7 +3130,7 @@
     }
 
     function beginSmartQuiz() {
-      if (quizCfg.timerRef) clearInterval(quizCfg.timerRef);
+      clearTransientTimers();
       quizCfg.questions = buildSmartQuizBank(quizCfg.cat, quizCfg.diff, quizCfg.count);
       quizCfg.idx = 0;
       quizCfg.correct = 0;
@@ -3265,7 +3156,7 @@
     }
 
     function startQuizStepTimer() {
-      if (quizCfg.timerRef) clearInterval(quizCfg.timerRef);
+      clearTransientTimers();
       if (!quizCfg.timed) return;
       quizCfg.timerVal = 15;
       quizCfg.timerRef = setInterval(() => {
@@ -3273,9 +3164,7 @@
         quizCfg.timerVal--;
         const el = document.getElementById('qTimerTxt');
         if (el) el.textContent = quizCfg.timerVal + 's';
-        if (quizCfg.timerVal <= 0) {
-          pickQuizOption(-1);
-        }
+        if (quizCfg.timerVal <= 0) pickQuizOption(-1);
       }, 1000);
     }
 
@@ -3302,7 +3191,7 @@
 
     function advanceQuizStep() {
       if (quizCfg.idx + 1 >= quizCfg.questions.length) {
-        if (quizCfg.timerRef) clearInterval(quizCfg.timerRef);
+        clearTransientTimers();
         quizCfg.running = false;
         quizCfg.finished = true;
         const pct = Math.round((quizCfg.correct / quizCfg.questions.length) * 100);
@@ -3382,7 +3271,7 @@
     }
 
     /*************************************************************************
-     * 21. HALAMAN SETTINGS (KONSEP BERANDA RUMAH KAMPUNG)
+     * 21. HALAMAN SETTINGS
      *************************************************************************/
     function viewSettingsBeranda() {
       return `
@@ -3441,8 +3330,6 @@
     /*************************************************************************
      * 22. DASHBOARD IBU BAPA / GURU & PANEL ADMIN
      *************************************************************************/
-    let ptTab = 'parent';
-
     function viewParentTeacherDashboard() {
       const stu = activeStudent();
       const minsUsed = Math.max(1, Math.round(state.usedSecondsToday / 60));
@@ -3456,13 +3343,13 @@
                 <p class="text-xs font-bold text-slate-700">Penjaga: ${state.guardianName} (${state.guardianRole})</p>
               </div>
               <div class="flex gap-2">
-                <button onclick="ptTab='parent'; renderApp()" class="btn-roblox ${ptTab === 'parent' ? 'btn-gold' : 'btn-cream'} px-4 py-2 text-xs">Ibu Bapa</button>
-                <button onclick="ptTab='teacher'; renderApp()" class="btn-roblox ${ptTab === 'teacher' ? 'btn-sky' : 'btn-cream'} px-4 py-2 text-xs">Guru Kelas</button>
+                <button onclick="uiState.ptTab='parent'; renderApp()" class="btn-roblox ${uiState.ptTab === 'parent' ? 'btn-gold' : 'btn-cream'} px-4 py-2 text-xs">Ibu Bapa</button>
+                <button onclick="uiState.ptTab='teacher'; renderApp()" class="btn-roblox ${uiState.ptTab === 'teacher' ? 'btn-sky' : 'btn-cream'} px-4 py-2 text-xs">Guru Kelas</button>
                 <button onclick="goPage('roleSelect')" class="btn-roblox btn-cream px-4 py-2 text-xs">← Keluar</button>
               </div>
             </div>
 
-            ${ptTab === 'parent' ? `
+            ${uiState.ptTab === 'parent' ? `
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div class="card-block-3d p-5 space-y-3">
                   <h3 class="font-display text-xl font-bold text-slate-900">📊 Laporan Kemajuan: ${stu.name}</h3>
