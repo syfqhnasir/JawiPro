@@ -89,15 +89,41 @@
     }
 
     .bg-livingroom-photo {
-      background-color: #E0F2FE;
-      background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.10) 0%, rgba(15, 23, 42, 0.24) 100%),
+      background-color: #BAE6FD;
+      background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.08) 0%, rgba(15, 23, 42, 0.22) 100%),
                         url('https://raw.githubusercontent.com/syfqhnasir/JawiPro/ac992a3fe90b819ea3e09606fc3b9903437bb539/assets/livingroom.png');
       background-size: cover;
       background-position: center center;
       background-repeat: no-repeat;
+      background-attachment: scroll;
       min-height: 100vh;
       min-height: 100dvh;
       width: 100%;
+    }
+
+    /* Pada telefon (potret / skrin sempit), elak crop melampau supaya gambar tidak nampak terlalu zoom/pecah */
+    @media (max-width: 640px) {
+      .bg-livingroom-photo {
+        background-size: 100% auto;
+        background-position: center top;
+        background-color: #86EFAC;
+      }
+    }
+
+    /* Pada tablet (potret & landskap) */
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .bg-livingroom-photo {
+        background-size: cover;
+        background-position: center center;
+      }
+    }
+
+    /* Pada skrin laptop / desktop */
+    @media (min-width: 1025px) {
+      .bg-livingroom-photo {
+        background-size: cover;
+        background-position: center center;
+      }
     }
 
     @keyframes logoFloat {
@@ -111,6 +137,23 @@
     .animate-logo-float {
       animation: logoFloat 3.2s ease-in-out infinite;
       will-change: transform;
+    }
+
+    @keyframes menuCardFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+    .animate-menu-float {
+      animation: menuCardFloat 2.8s ease-in-out infinite;
+      will-change: transform;
+    }
+    .animate-menu-float:hover {
+      animation-play-state: paused;
+      transform: translateY(-4px) scale(1.03);
     }
 
     /* Gaya Butang & Kotak Kasual Permainan (All Round Corners + Kontras Cerah) */
@@ -186,6 +229,16 @@
       text-shadow: 0 1px 2px rgba(12, 74, 110, 0.45);
     }
     .btn-sky:active:not(:disabled) { box-shadow: 0 1px 0 #0369A1; }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #C084FC 0%, #9333EA 55%, #7E22CE 100%);
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 0 #581C87, 0 10px 18px rgba(88, 28, 135, 0.28);
+      border-radius: 9999px;
+      color: #FFFFFF;
+      text-shadow: 0 1px 2px rgba(59, 7, 100, 0.45);
+    }
+    .btn-purple:active:not(:disabled) { box-shadow: 0 1px 0 #581C87; }
 
     .btn-cream {
       background: linear-gradient(180deg, #FFFFFF 0%, #F5F3FF 100%);
@@ -1509,11 +1562,12 @@
       const stu = activeStudent();
 
       const mainCards = [
-        { title: 'Asas Jawi', sub: 'Tahap 1 (6–7 Thn)', desc: 'Kenali Huruf Hijaiyah & Padanan', icon: '🌱', btnClass: 'btn-leaf-green text-white', page: 'tahap1_menu' },
-        { title: 'Kemahiran Jawi', sub: 'Tahap 2 (8–9 Thn)', desc: 'Bentuk Huruf, Suku Kata & Menulis', icon: '🌿', btnClass: 'btn-gold', page: 'tahap2_menu' },
-        { title: 'Pengukuhan Jawi', sub: 'Tahap 3 (10–12 Thn)', desc: 'Membaca Ayat, Permainan & Kuiz', icon: '🌳', btnClass: 'btn-sky', page: 'tahap3_menu' },
-        { title: 'Jawi Games', sub: '9 Permainan Seronok', desc: 'Cabaran interaktif & kumpul bintang!', icon: '🎮', btnClass: 'btn-gold', page: 'games' },
-        { title: 'Kuiz Pintar', sub: '6 Kategori DBP', desc: 'Uji minda dengan Aiman Tutor!', icon: '🧠', btnClass: 'btn-cream', page: 'quiz' }
+        { title: 'Taman Huruf', sub: 'Tahap 1', icon: '🌱', btnClass: 'btn-leaf-green text-white', page: 'tahap1_menu' },
+        { title: 'Kuasa Jawi', sub: 'Tahap 2', icon: '🌿', btnClass: 'btn-gold', page: 'tahap2_menu' },
+        { title: 'Hero Jawi', sub: 'Tahap 3', icon: '🌳', btnClass: 'btn-sky', page: 'tahap3_menu' },
+        { title: 'Arena Jawi', sub: '', icon: '🎮', btnClass: 'btn-purple text-white', page: 'games' },
+        { title: 'Uji Minda', sub: '', icon: '🧠', btnClass: 'btn-purple text-white', page: 'quiz' },
+        { title: 'Harta Karun', sub: '', icon: '🏆', btnClass: 'btn-cream', page: 'rewards' }
       ];
 
       return `
@@ -1537,42 +1591,17 @@
             </div>
           </header>
 
-          <div class="relative z-20 max-w-5xl w-full mx-auto px-4 my-auto py-4 animate-pop">
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-5 text-center sm:text-left">
-              <img src="https://raw.githubusercontent.com/syfqhnasir/JawiPro/42ca97098ecc6ae5aeed68abfc94398358754867/assets/extralogo.png" alt="Logo JawiPro"
-                class="w-20 sm:w-24 md:w-28 h-auto object-contain shrink-0 select-none drop-shadow-md" />
-              <div class="bg-white/95 px-5 py-3.5 rounded-[2rem] border-3 border-purple-400 shadow-lg">
-                <div class="text-xs sm:text-sm font-black text-purple-700">Selamat Datang ke JawiPro!</div>
-                <h1 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Jom pilih pengembaraan Jawi hari ini, ${stu.name}!</h1>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              ${mainCards.map(c => `
+          <div class="relative z-20 max-w-2xl w-full mx-auto px-4 my-auto py-4 animate-pop">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+              ${mainCards.map((c, i) => `
                 <button onclick="goPage('${c.page}')"
-                  class="btn-roblox ${c.btnClass} !rounded-[2rem] p-5 text-left flex flex-col justify-between min-h-[145px]">
-                  <div class="flex items-center justify-between">
-                    <span class="text-4xl bg-white/85 w-14 h-14 rounded-2xl flex items-center justify-center border-2 border-slate-800/20 shadow-sm">${c.icon}</span>
-                    <span class="px-3 py-1 rounded-full bg-white/90 text-slate-900 text-xs font-black">${c.sub}</span>
-                  </div>
-                  <div class="mt-3">
-                    <h2 class="font-display text-2xl font-bold">${c.title}</h2>
-                    <p class="text-xs font-bold opacity-90 mt-0.5">${c.desc}</p>
-                  </div>
+                  style="animation-delay: ${i * 0.28}s;"
+                  class="btn-roblox ${c.btnClass} animate-menu-float !rounded-[1.65rem] p-3.5 text-center flex flex-col items-center justify-center min-h-[118px]">
+                  <span class="text-3xl bg-white/85 w-11 h-11 rounded-xl flex items-center justify-center border-2 border-slate-800/20 shadow-sm">${c.icon}</span>
+                  ${c.sub ? `<span class="mt-1.5 px-2.5 py-0.5 rounded-full bg-white/90 text-slate-900 text-[11px] font-black">${c.sub}</span>` : ''}
+                  <h2 class="font-display text-lg sm:text-xl font-bold mt-1.5 leading-tight">${c.title}</h2>
                 </button>
               `).join('')}
-
-              <button onclick="goPage('rewards')"
-                class="btn-roblox btn-cream !rounded-[2rem] p-5 text-left flex flex-col justify-between min-h-[145px]">
-                <div class="flex items-center justify-between">
-                  <span class="text-4xl bg-yellow-200 w-14 h-14 rounded-2xl flex items-center justify-center border-2 border-amber-600">🏆</span>
-                  <span class="px-3 py-1 rounded-full bg-yellow-300 text-slate-900 text-xs font-black">${stu.unlockedBadges.length}/6 Lencana</span>
-                </div>
-                <div class="mt-3">
-                  <h2 class="font-display text-2xl font-bold text-slate-900">Koleksi Ganjaran</h2>
-                  <p class="text-xs font-bold text-slate-700 mt-0.5">Lihat lencana XP & trofi juara kamu!</p>
-                </div>
-              </button>
             </div>
           </div>
         </div>
